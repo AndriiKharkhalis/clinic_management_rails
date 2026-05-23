@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Doctors
   class AppointmentsController < ApplicationController
     before_action :authenticate_doctor!

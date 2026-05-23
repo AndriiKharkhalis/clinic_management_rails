@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 ActiveAdmin.register Doctor do
   permit_params :phone, :first_name, :last_name, :category_id, :password, :password_confirmation
 

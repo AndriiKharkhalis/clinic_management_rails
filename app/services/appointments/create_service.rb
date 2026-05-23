@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Appointments
   class CreateService
     def initialize(user, doctor, start_time)

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Appointments
   class CompleteService
     def initialize(appointment, params)
