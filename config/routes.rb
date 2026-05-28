@@ -7,10 +7,13 @@ Rails.application.routes.draw do
   # User profile and appointments
   resource :profile, only: [:show]
   
-  # Public part: Categories -> Doctors -> Appointments
   resources :categories, only: [:index, :show] do
     resources :doctors, only: [:index, :show] do
-      resources :appointments, only: [:create] 
+      resources :appointments, only: [:create] do
+        member do
+          patch :cancel # For patients to cancel their appointments
+        end
+      end
     end
   end
 

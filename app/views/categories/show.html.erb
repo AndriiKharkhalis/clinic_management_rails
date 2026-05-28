@@ -20,7 +20,7 @@
               <div class="d-flex flex-wrap gap-2">
                 <% slots.each do |slot| %>
                   <%= button_to slot.strftime("%H:%M"), 
-                      category_doctor_appointments_path(@category, doctor, start_time: slot), 
+                      category_doctor_appointments_path(@category, doctor, start_time: slot.to_s), 
                       method: :post, 
                       class: "btn btn-outline-primary btn-sm flex-fill",
                       data: { turbo: false } %>

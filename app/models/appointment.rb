@@ -4,7 +4,7 @@ class Appointment < ApplicationRecord
   belongs_to :user
   belongs_to :doctor
 
-   enum :status, { open: 0, closed: 1 }
+   enum :status, { open: 0, closed: 1, cancelled: 2 }
 
     validate :doctor_capacity_limit, on: :create
 

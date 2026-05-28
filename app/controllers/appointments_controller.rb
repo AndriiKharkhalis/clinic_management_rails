@@ -11,9 +11,22 @@ class AppointmentsController < ApplicationController
     result = Appointments::CreateService.new(current_user, @doctor, start_time).call
 
     if result[:success]
-      redirect_to profile_path, notice: "Successfully booked for #{start_time.to_datetime.strftime('%H:%M')}!"
+      formatted_time = Time.zone.parse(start_time).strftime('%H:%M')
+      redirect_to profile_path, notice: "Successfully booked for #{formatted_time}!"
     else
       redirect_back fallback_location: root_path, alert: result[:message]
+    end
+  end
+
+  def cancel
+    @appointment = Appointment.find(params[:id])
+    
+    result = Appointments::CancelService.new(@appointment, current_user).call
+
+    if result[:success]
+      redirect_to profile_path, notice: "Your appointment has been successfully cancelled."
+    else
+      redirect_to profile_path, alert: result[:message]
     end
   end
 end

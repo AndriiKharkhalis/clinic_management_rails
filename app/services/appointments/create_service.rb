@@ -5,7 +5,9 @@ module Appointments
     def initialize(user, doctor, start_time)
       @user = user
       @doctor = doctor
-      @start_time = start_time.to_datetime
+      
+      parsed_time = start_time.is_a?(String) ? Time.zone.parse(start_time) : start_time
+      @start_time = parsed_time.in_time_zone(Time.zone)
       @end_time = @start_time + 30.minutes
     end
 

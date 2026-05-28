@@ -16,7 +16,7 @@
       <table class="table table-hover align-middle bg-white border">
         <thead class="table-light">
           <tr>
-            <th>Time</th> <%# Додаємо колонку для часу %>
+            <th>Time</th>
             <th>Patient Phone</th>
             <th>Status</th>
             <th>Recommendation & Action</th>
@@ -34,11 +34,15 @@
               </td>
               
               <td><strong><%= appointment.user.phone %></strong></td>
+              
+              <% # 1. ВИПРАВЛЕНО: Динамічний колір баджа для OPEN, CLOSED та CANCELLED %>
               <td>
-                <span class="badge <%= appointment.open? ? 'bg-warning text-dark' : 'bg-success' %>">
+                <span class="badge <%= appointment.open? ? 'bg-warning text-dark' : (appointment.cancelled? ? 'bg-danger' : 'bg-success') %>">
                   <%= appointment.status.upcase %>
                 </span>
               </td>
+              
+              <% # 2. ВИПРАВЛЕНО: Логіка виводу форми, рекомендації або тексту про скасування %>
               <td>
                 <% if appointment.open? %>
                   <%= form_with url: doctor_appointment_path(appointment), scope: :appointment, method: :patch, local: true, class: "row g-2" do |f| %>
@@ -50,6 +54,9 @@
                       <%= f.submit "Save & Close", class: "btn btn-sm btn-primary w-100" %>
                     </div>
                   <% end %>
+                <% elsif appointment.cancelled? %>
+                  <% # Якщо візит скасовано пацієнтом — показуємо текст замість порожнечі %>
+                  <span class="text-danger small"><i class="bi bi-x-circle"></i> Cancelled by patient</span>
                 <% else %>
                   <p class="mb-0 text-secondary small"><em><%= appointment.recommendation %></em></p>
                 <% end %>
