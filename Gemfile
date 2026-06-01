@@ -68,7 +68,6 @@ group :test do
 end
 
 gem "devise", "~> 5.0"
-gem 'activeadmin'
-gem 'sprockets-rails'
-gem 'sassc-rails'
-
+gem "activeadmin"
+gem "sprockets-rails"
+gem "sassc-rails"

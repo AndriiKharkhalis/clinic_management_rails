@@ -7,7 +7,7 @@ class ApplicationController < ActionController::Base
   if resource.is_a?(AdminUser)
     admin_dashboard_path
   elsif resource.is_a?(Doctor)
-    doctor_profile_path  
+    doctor_profile_path
   else
     profile_path
   end
@@ -16,7 +16,7 @@ end
   protected
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:phone, :first_name, :last_name, :category_id])
-    devise_parameter_sanitizer.permit(:sign_in, keys: [:phone])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :phone, :first_name, :last_name, :category_id ])
+    devise_parameter_sanitizer.permit(:sign_in, keys: [ :phone ])
   end
 end

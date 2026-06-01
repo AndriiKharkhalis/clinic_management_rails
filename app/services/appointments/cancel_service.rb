@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 module Appointments
   class CancelService
     def initialize(appointment, user)
@@ -8,7 +9,7 @@ module Appointments
 
     def call
       return { success: false, message: "Unauthorized" } if @appointment.user_id != @user.id
-      
+
       return { success: false, message: "Cannot cancel a completed or already cancelled appointment" } unless @appointment.open?
       return { success: false, message: "Cannot cancel a past appointment" } if @appointment.start_time < Time.zone.now
 

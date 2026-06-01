@@ -6,7 +6,7 @@ module Api
       def index
         @doctors = Doctor.all
         render json: @doctors.as_json(
-          only: [:id, :first_name, :last_name, :phone],
+          only: [ :id, :first_name, :last_name, :phone ],
           include: { category: { only: :name } }
         )
       end

@@ -6,7 +6,7 @@ module Doctors
 
     def update
       @appointment = current_doctor.appointments.find(params[:id])
-      
+
       result = Appointments::CompleteService.new(@appointment, appointment_params).call
 
       if result[:success]

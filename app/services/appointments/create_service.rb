@@ -5,7 +5,7 @@ module Appointments
     def initialize(user, doctor, start_time)
       @user = user
       @doctor = doctor
-      
+
       parsed_time = start_time.is_a?(String) ? Time.zone.parse(start_time) : start_time
       @start_time = parsed_time.in_time_zone(Time.zone)
       @end_time = @start_time + 30.minutes
@@ -16,9 +16,9 @@ module Appointments
       return { success: false, message: "Doctor has reached the limit of 10 open records" } unless doctor_capacity_ok?
 
       appointment = @user.appointments.build(
-        doctor: @doctor, 
-        start_time: @start_time, 
-        end_time: @end_time, 
+        doctor: @doctor,
+        start_time: @start_time,
+        end_time: @end_time,
         status: :open
       )
 

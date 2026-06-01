@@ -17,10 +17,10 @@ class Appointment < ApplicationRecord
     end
 
     def self.ransackable_attributes(auth_object = nil)
-      ["created_at", "doctor_id", "id", "recommendation", "status", "updated_at", "user_id", "start_time"]
+      [ "created_at", "doctor_id", "id", "recommendation", "status", "updated_at", "user_id", "start_time" ]
     end
 
     def self.ransackable_associations(auth_object = nil)
-      ["doctor", "user"]
+      [ "doctor", "user" ]
     end
 end

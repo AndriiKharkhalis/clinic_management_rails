@@ -7,8 +7,8 @@ RSpec.describe Doctor, type: :model do
 
   it "is valid with a correct Polish phone number" do
     doctor = Doctor.new(
-      phone: "+48123456789", 
-      password: "password123", 
+      phone: "+48123456789",
+      password: "password123",
       category: category,
       first_name: "Jan",
       last_name: "Kowalski"

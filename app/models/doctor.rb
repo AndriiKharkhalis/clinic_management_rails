@@ -4,7 +4,7 @@ class Doctor < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, authentication_keys: [:phone]
+         :recoverable, :rememberable, authentication_keys: [ :phone ]
   belongs_to :category
   has_many :appointments
   has_many :users, through: :appointments
@@ -14,11 +14,11 @@ class Doctor < ApplicationRecord
   validates :phone, format: { with: /\A\+48\d{9}\z/, message: "must be in format +48XXXXXXXXX" }
 
   def self.ransackable_associations(auth_object = nil)
-  ["appointments", "category", "users"]
+    [ "appointments", "category", "users" ]
   end
 
   def self.ransackable_attributes(auth_object = nil)
-  ["first_name", "last_name", "phone", "id", "category_id"]
+    [ "first_name", "last_name", "phone", "id", "category_id" ]
   end
 
   def display_name
@@ -28,7 +28,7 @@ class Doctor < ApplicationRecord
   def available_slots(date)
     work_start_hour = 9
     work_end_hour = 17
-    
+
     now = Time.zone.now
     target_date = date.to_date
 
@@ -38,7 +38,7 @@ class Doctor < ApplicationRecord
 
     start_time = Time.zone.parse("#{target_date} #{format('%02d', work_start_hour)}:00:00")
     end_time = Time.zone.parse("#{target_date} #{format('%02d', work_end_hour)}:00:00")
-    
+
     slots = []
     current_slot = start_time
 
@@ -47,11 +47,10 @@ class Doctor < ApplicationRecord
       is_taken = appointments.where(status: :open)
                              .where(start_time: current_slot)
                              .exists?
-      
+
       slots << current_slot unless is_in_past || is_taken
       current_slot += 30.minutes
     end
     slots
   end
-
 end
